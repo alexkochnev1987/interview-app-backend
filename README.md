@@ -1,5 +1,28 @@
 # Interview App — Backend
 
+A NestJS REST API for interview management, role-based access, candidate interview sessions and feedback workflows. The companion [Next.js frontend](https://github.com/alexkochnev1987/interview-app-frontend) consumes generated OpenAPI types.
+
+## Architecture overview
+
+```mermaid
+flowchart TD
+    WEB["Next.js frontend"] --> API["NestJS REST controllers"]
+    API --> AUTH["Authentication / authorization"]
+    AUTH --> DOMAIN["Interview / question / take / feedback modules"]
+    DOMAIN --> DB[("PostgreSQL")]
+    API --> UPLOAD["Upload module"]
+    UPLOAD --> STORE["Object storage / MinIO locally"]
+    DOMAIN --> AI["AI / feedback generation"]
+    API --> SPEC["OpenAPI specification"]
+    SPEC --> WEB
+```
+
+The diagram is a logical module overview, not an infrastructure deployment map. The API owns access checks and persistence; its contract is shared with the frontend. Unit tests cover domain rules and guards, while integration tests exercise the real database and API boundaries.
+
+**Local test fixtures:** seed accounts and default development credentials below must never be enabled in publicly accessible environments. Production credential isolation should be verified before exposing a deployment.
+
+## Developer documentation
+
 NestJS API. **Docker Compose** in this repo runs PostgreSQL and MinIO for local development.
 
 ## Deployments
